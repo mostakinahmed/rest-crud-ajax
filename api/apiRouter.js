@@ -105,7 +105,7 @@ router.post("/employees", (req, res) => {
   let newEmployee = {
     id: getID(),
     fname: req.body.fname,
-    fname: req.body.lname,
+    lname: req.body.lname,
     email: req.body.email,
     ipaddress: req.body.ipaddress,
     gender: req.body.gender,
@@ -149,11 +149,9 @@ router.delete("/employees/:id", (req, res) => {
   });
 
   console.log(
-    `PUT req received at server...${new Date().toLocaleDateString()}`
+    `DEL req received at server...${new Date().toLocaleDateString()}`
   );
-  res.json({ msg: "Put req is success" });
+  res.json({ msg: "Del req is success" });
 });
-console.log(`Del req received at server...${new Date().toLocaleDateString()}`);
-res.json({ msg: "DEL req is success" });
 
 module.exports = router;
